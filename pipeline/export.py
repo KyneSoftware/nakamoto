@@ -35,12 +35,30 @@ def meta(ds, h):
 
 def history(h):
     keep = ['epoch', 'date', 'eth', 'op_known', 'unattributed', 'alloc_n50', 'alloc_hhi', 'alloc_gini'] + \
-           [f'op_{m}_{s}' for m in ('n50', 'hhi', 'top1', 'top1_share', 'top7_share') for s in SCEN]
+           [f'op_{m}_{s}' for m in ('n33', 'n50', 'n67', 'hhi', 'top1', 'top1_share', 'top7_share') for s in SCEN]
     out = {}
     for c in keep:
         col = h[c]
         out[c] = [round(x, 5) if isinstance(x, float) else x for x in col.tolist()]
     return out
+
+def coefficient(h, meta_):
+    """A small, stable summary for other sites to read: the latest operator Nakamoto at 1/3, 1/2 and 2/3."""
+    last = h.iloc[-1]
+    names = {'low': 'pessimistic', 'cons': 'central', 'high': 'optimistic'}
+    return {
+        'chain': 'ethereum', 'date': str(last['date']), 'through_epoch': meta_['through_epoch'],
+        'staked_eth': meta_['eth'],
+        'operators': {names[s]: {t: int(last[f'op_{t}_{s}']) for t in ('n33', 'n50', 'n67')} for s in SCEN},
+        'definition': 'Fewest node operators (whoever runs the validator keys, merged to common owners) '
+                      'whose combined stake reaches one third, one half or two thirds of all staked ETH. '
+                      'Scenarios differ only in how stake without a named operator is treated; '
+                      'pessimistic is the headline.',
+        'method': 'https://nakamoto.kyne.eu/llms-full.txt',
+        'source': 'pintail attributed validator set, https://pintail.xyz/staking/ (CC BY 4.0)',
+        'license': 'CC-BY-4.0',
+        'url': 'https://nakamoto.kyne.eu/',
+    }
 
 def who(d, flows):
     top = pd.read_csv(d + '/top_entities.csv').fillna('')
@@ -284,6 +302,7 @@ def main():
     flows = pd.read_csv(d + '/latest_flows.csv')
     write(out + '/meta.json', meta(ds, h))
     write(out + '/history.json', history(h))
+    write(out + '/coefficient.json', coefficient(h, json.load(open(out + '/meta.json'))))
     write(out + '/who.json', who(d, flows))
     if os.path.exists(d + '/withdrawal_control.csv'):
         write(out + '/withdrawals.json', withdrawals(d))

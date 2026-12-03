@@ -87,7 +87,7 @@ function jsonLd(f: Facts) {
           license: 'https://creativecommons.org/licenses/by/4.0/' },
         keywords: ['Ethereum', 'staking', 'Nakamoto coefficient', 'decentralisation', 'node operators', 'Lido', 'validators'],
         variableMeasured: ['operator Nakamoto coefficient (50%)', 'operator HHI', 'top-7 operator share', 'share of stake with a named operator'],
-        distribution: ['history', 'city', 'who', 'withdrawals', 'meta'].map((d) => ({
+        distribution: ['coefficient', 'history', 'city', 'who', 'withdrawals', 'meta'].map((d) => ({
           '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE}/data/${d}.json` })),
       },
     ],
@@ -107,6 +107,7 @@ The number has been falling since 2024. Ethereum needs to stop that slide and tu
 - [The site](${SITE}/): charts (JavaScript)
 
 ## Data (JSON, updated daily)
+- [coefficient.json](${SITE}/data/coefficient.json): today's operator Nakamoto at 33%, 50% and 67%, per scenario
 - [history.json](${SITE}/data/history.json): one row per 4-weekly frame since genesis; columns as arrays
 - [who.json](${SITE}/data/who.json): the largest operators, their share per scenario and where their stake comes from
 - [withdrawals.json](${SITE}/data/withdrawals.json): who controls withdrawal credentials
@@ -176,7 +177,8 @@ ${wd.join('\n')}
 
 ## Data files (${SITE}/data/)
 
-- history.json: object of equal-length arrays, one entry per frame. date, epoch, eth (total staked), op_n50_{low,cons,high} (operators over half), op_hhi_*, op_top1_* (largest operator) and op_top1_share_*, op_top7_share_*, op_known (share with a named operator), unattributed (share with no allocator), alloc_n50 / alloc_hhi / alloc_gini (allocators). low = pessimistic, cons = central, high = optimistic.
+- coefficient.json: the latest operator Nakamoto at a third, half and two thirds, per scenario, with its definition. Small and stable; read this one if you only need today's number.
+- history.json: object of equal-length arrays, one entry per frame. date, epoch, eth (total staked), op_n33_*, op_n50_*, op_n67_* (operators reaching a third, half, two thirds; * = low, cons or high), op_hhi_*, op_top1_* (largest operator) and op_top1_share_*, op_top7_share_*, op_known (share with a named operator), unattributed (share with no allocator), alloc_n50 / alloc_hhi / alloc_gini (allocators). low = pessimistic, cons = central, high = optimistic.
 - who.json: entities (largest operators, shares per scenario, sources, incorporation and its basis) and sankey (allocator → operator shares).
 - withdrawals.json: rows as in the table above.
 - city.json: the 3D stake city. block_eth ETH per tile-storey; plots (n name, k kind, x/y tile, w side, h storeys, eth and mix per scenario as [allocator index, ETH]); small (buildings under one block, flat arrays); allocs / alloc_names; half (plot indices that together run half); arcs.

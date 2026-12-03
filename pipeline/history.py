@@ -195,6 +195,7 @@ def score(df, e, own, kinds, top=None):
         sh = (s / T).sort_values(ascending=False)
         out[f'op_top1_{sc}'], out[f'op_top1_share_{sc}'] = sh.index[0], sh.iloc[0]
         out[f'op_top7_share_{sc}'] = sh.head(7).sum()
+        out[f'op_n33_{sc}'], out[f'op_n67_{sc}'] = nakamoto(s, 1 / 3), nakamoto(s, 2 / 3)
         if top is not None: top[sc] = f
 
     # drivers
