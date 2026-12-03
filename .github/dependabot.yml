@@ -1,0 +1,21 @@
+# Weekly dependency updates, one grouped PR per ecosystem. Versions must be at least 7 days old.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ['*'] }
+  - package-ecosystem: npm
+    directory: /site
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      site: { patterns: ['*'] }
+  - package-ecosystem: pip
+    directory: /pipeline
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      pipeline: { patterns: ['*'] }

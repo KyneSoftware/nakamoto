@@ -1,12 +1,15 @@
 # Rebuild the data from pintail's latest dataset and deploy the site to GitHub Pages.
 # Runs daily after pintail's update, on pushes to main, and by hand. A failed step (fetch,
 # sha256 mismatch, sanity check, build) skips the deploy, so the last good site stays up.
+# Pull requests (e.g. Dependabot's) run the same build and checks, without deploying.
 name: pages
 
 on:
   schedule:
     - cron: '30 6 * * *'
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -19,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -68,7 +71,7 @@ jobs:
           python -I pipeline/wc.py "$DS" "$PROBE" "$DATA"
           touch "$RUNNER_TEMP/probe-ok"
       - name: Save proxy-slot cache
-        if: steps.wc.outcome == 'success'
+        if: steps.wc.outcome == 'success' && github.event_name != 'pull_request'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/wa_probe.json
@@ -98,13 +101,16 @@ jobs:
           npm ci --ignore-scripts
           npm run build
 
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site/dist
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
