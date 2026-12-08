@@ -89,6 +89,7 @@ jobs:
           python -I pipeline/export.py "$DS" "$DATA" site/public/data
           python -I pipeline/check.py site/public/data
           python -I pipeline/og.py site/public/data/history.json site/public/og.png
+          python -I pipeline/seats.py "$DS" site/public/data
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:

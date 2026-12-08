@@ -1,3 +1,4 @@
+import './theme';
 import './components/nakamoto-band';
 import './components/stake-city';
 import { load, pintailLatest, scenario, SCENARIOS, type Scenario } from './data';
@@ -6,15 +7,6 @@ const $ = (id: string) => document.getElementById(id)!;
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
-// theme toggle: light ↔ dark, remembered per browser where storage is allowed
-$('theme').addEventListener('click', () => {
-  const dark = document.documentElement.dataset.theme
-    ? document.documentElement.dataset.theme === 'dark'
-    : matchMedia('(prefers-color-scheme: dark)').matches;
-  const next = dark ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('theme', next); } catch {}
-});
 
 document.querySelectorAll<HTMLButtonElement>('.scenario button').forEach((b) =>
   b.addEventListener('click', () => scenario.set(b.dataset.s as Scenario)));

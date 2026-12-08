@@ -108,6 +108,7 @@ The number has been falling since 2024. Ethereum needs to stop that slide and tu
 
 ## Data (JSON, updated daily)
 - [coefficient.json](${SITE}/data/coefficient.json): today's operator Nakamoto at 33%, 50% and 67%, per scenario
+- [seats.json](${SITE}/data/seats.json): if the active set were capped at 5,000–16,000 validators, which operators lose a seat (see ${SITE}/seats.html)
 - [history.json](${SITE}/data/history.json): one row per 4-weekly frame since genesis; columns as arrays
 - [who.json](${SITE}/data/who.json): the largest operators, their share per scenario and where their stake comes from
 - [withdrawals.json](${SITE}/data/withdrawals.json): who controls withdrawal credentials

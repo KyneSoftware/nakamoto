@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Validator Seats</title>
+    <meta
+      name="description"
+      content="If post-quantum Ethereum caps the active set at 5,000–16,000 validators, who loses a seat? Modelled on pintail's attributed validator set."
+    />
+    <meta property="og:title" content="Validator seats" />
+    <meta
+      property="og:description"
+      content="A 5,000–16,000 seat validator set, and the staking operators it leaves out. Updated daily."
+    />
+    <meta property="og:url" content="https://nakamoto.kyne.eu/seats.html" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://nakamoto.kyne.eu/seats.html" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for LLMs and agents" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <a href="/" class="name">nakamoto<span>.kyne.eu</span></a>
+        <nav aria-label="Pages">
+          <a href="/">Operators</a>
+          <a href="/seats.html" aria-current="page">Seats</a>
+          <a href="https://pintail.xyz/staking/treemap/">Allocators ↗</a>
+        </nav>
+      </div>
+      <button id="theme" class="theme" type="button" aria-label="Toggle dark mode">◐</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 id="s-title">Validator seats</h1>
+        <p class="lede" id="s-lede">Loading…</p>
+        <dl class="tiles" aria-live="polite">
+          <div><dt>Validators today</dt><dd id="t-validators">–</dd><dd class="sub">active</dd></div>
+          <div><dt>Staking operators</dt><dd id="t-operators">–</dd><dd class="sub" id="t-small">–</dd></div>
+          <div><dt>Fewest validators, per address</dt><dd id="t-floor-addr">–</dd><dd class="sub">each withdrawal address separate</dd></div>
+          <div><dt>Fewest validators, per operator</dt><dd id="t-floor-op">–</dd><dd class="sub">if each operator's addresses merge</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>How few validators could today's stake fit in?</h2>
+        </div>
+        <seat-curve></seat-curve>
+        <p class="note">
+          Keys move to the post-quantum scheme as compounding (0x02) validators, and each line
+          assumes they consolidate up to the MAX_EFFECTIVE_BALANCE on the axis. A consolidation
+          is sent from the source's withdrawal address and the merged stake then withdraws to the
+          target's address, so merging addresses means one owner's stake moving to another's.
+          "Per address" keeps every withdrawal address separate; "pooled per operator" assumes
+          an operator's addresses merge, as one customer with many addresses could. The shaded
+          band is the 5,000–16,000 seats under discussion.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Who loses a seat</h2>
+          <div class="controls">
+            <div class="scenario" role="radiogroup" aria-label="Seats" id="c-seats"></div>
+            <div class="scenario" role="radiogroup" aria-label="Units" id="c-units">
+              <button data-u="address" aria-pressed="true">Per address</button>
+              <button data-u="operator" aria-pressed="false">Per operator</button>
+            </div>
+          </div>
+        </div>
+        <p class="call" id="cut-call"></p>
+        <div class="table-wrap"><table class="data" id="cut-table"></table></div>
+        <p class="note">
+          Everyone consolidates, then the seats go to the largest balances; on ties, the smallest
+          operators lose out. "Per address" keeps each withdrawal address separate; "per
+          operator" merges all of an operator's addresses into one. Nakamoto counts
+          are the site's pessimistic case, over the stake that keeps a seat. If cut stake
+          re-stakes with the remaining operators in proportion, the counts are the same.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Who holds the stake today</h2></div>
+        <div class="table-wrap"><table class="data" id="tier-table"></table></div>
+        <p class="note" id="addr-note"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p id="fresh"></p>
+      <p>
+        Data:
+        <a href="https://pintail.xyz/staking/">pintail.xyz/staking</a>
+        attributed validator set (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>):
+        every attribution is best effort and may not be wholly accurate; DYOR. The model is
+        <a href="https://github.com/KyneSoftware/nakamoto/blob/main/pipeline/seats.py">pipeline/seats.py</a>;
+        its output is <a href="/data/seats.json">/data/seats.json</a>.
+      </p>
+      <p>Vibecoded for the Ethereum community by Kyne Software. NFA, YMMV.</p>
+    </footer>
+    <script type="module" src="/src/seats.ts"></script>
+  </body>
+</html>

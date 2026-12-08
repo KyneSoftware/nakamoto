@@ -95,3 +95,30 @@ stake-city .legend .scale { flex-basis: 100%; color: var(--muted); font-size: 12
 stake-city .labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 stake-city .labels span { position: absolute; left: 0; top: 0; font-size: 12px; font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--panel) 80%, transparent); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
 .city-caption { min-height: 1.5em; }
+
+/* seats page */
+seat-curve { display: block; position: relative; overflow-x: auto; }
+seat-curve svg { width: 100%; min-width: 680px; height: auto; display: block; }
+seat-curve .axis text { fill: var(--muted); font-size: 12px; }
+seat-curve .grid line { stroke: var(--line); }
+seat-curve .zone { fill: var(--accent-soft); }
+seat-curve .zone-label { fill: var(--accent); font-size: 12px; font-weight: 600; }
+seat-curve .line { fill: none; stroke-width: 2; }
+seat-curve .dot { stroke: var(--panel); stroke-width: 2; }
+seat-curve .end { font-size: 13px; fill: var(--ink2); }
+seat-curve .guide { stroke: var(--ink2); stroke-dasharray: 3 3; }
+seat-curve .l1 { stroke: var(--c-rp); } seat-curve .dot.l1 { fill: var(--c-rp); }
+seat-curve .l2 { stroke: var(--blue); } seat-curve .dot.l2 { fill: var(--blue); }
+seat-curve .l3 { stroke: var(--c-cbcust); } seat-curve .dot.l3 { fill: var(--c-cbcust); }
+seat-curve .end.l1, seat-curve .end.l2, seat-curve .end.l3 { stroke: none; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table.data { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+table.data th { text-align: right; font-weight: 500; color: var(--muted); font-size: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+table.data td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data small { color: var(--muted); margin-left: 4px; }
+table.data tr.nofit td { background: var(--accent-soft); }
+table.data tfoot td { text-align: left; color: var(--muted); border: 0; font-size: 13px; }
+table.data .bar { display: inline-block; vertical-align: middle; width: 60px; height: 8px; margin-right: 8px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent) calc(var(--w) * 100%), var(--accent-soft) 0); }
